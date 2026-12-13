@@ -1,4 +1,4 @@
-# Yggdra Union Trainer 1.2.0
+# Yggdra Union Trainer 1.3.0
 
 A Windows trainer for the supported Steam English x64 build of **Yggdra Union: We'll Never Fight Alone**, with combat controls, reusable cards, morale protection, and an Oasis scene replay button.
 
@@ -8,7 +8,7 @@ Back up your saves before using the trainer and keep a separate save from before
 
 ## Download and start
 
-1. Download and extract `Yggdra-Union-Trainer-v1.2.0.zip` from this repository's Releases page.
+1. Download and extract `Yggdra-Union-Trainer-v1.3.0.zip` from this repository's Releases page.
 2. Start the supported game yourself and load your save.
 3. Detach and close any older trainer before attaching this one.
 4. Open `Yggdra-Union-Master-Trainer.exe` and click **Attach to game**.
@@ -45,13 +45,19 @@ Click **Replay Oasis scene**, return to the game, and advance the dialogue norma
 
 Replay uses the currently loaded scene and artwork. It does not consume the Mint, grant the Fairy Bell or other items, reveal the town, advance the mission, or unlock the CG for the first time. Temporary event state, unit visibility, and remaining movement are restored when playback finishes. Finish the entire scene before detaching or closing the trainer. After changing artwork, reload or restart the game yourself so it loads the updated assets.
 
-Version 1.2 supports the dialogue-cue script from Oasis CG Patcher 2.1 as well as the previously supported original and Oasis-modified scripts.
+Version 1.3 recognizes the corrected dialogue-cue script produced by **Oasis CG Patcher 2.2**: portrait 72 at Yggdra's "!?", followed by portrait 73 at "Aiieeeeeee!". The Mint dialogue keeps its original timing; the fairy and background CG keep their existing routing. All three previously supported scripts, including the Patcher 2.1 script, remain compatible. Trainer controls and replay requirements are unchanged.
 
 ## Compatibility and saves
 
 Only the supported **Steam English x64 executable build**, either unmodified or with the supported [Oasis CG Mod](https://github.com/CmdrFemShep/Yggdra-Union-Oasis-CG-Mod), is accepted. Other game versions, ports, executable modifications, and conflicting trainers are not supported. The trainer checks the executable and relevant code before enabling changes.
 
 The trainer modifies the running game's memory. It does not directly edit game executables, artwork, or save files. The game can still save progress affected by enabled options, which is why a separate save backup matters. Detaching restores the original code; a small inactive allocation remains until the game exits so native return addresses stay valid.
+
+## Version 1.3 validation
+
+Pure code tests passed for all four supported script variants, including the corrected Patcher 2.2 cues. This update has not been tested in the live game. The portable ZIP includes the compatibility report in `Validation`.
+
+Apply the artwork with Patcher 2.2 while the game is closed, then restart the game yourself so it loads the updated assets. Use the replay button only after its requirements above are met.
 
 ## Build from source
 

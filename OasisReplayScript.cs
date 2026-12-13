@@ -23,6 +23,7 @@ namespace YggdraTrainer
         internal const string PatchedSourceSha256 = "b253da43b92e10c37ee868c41e22d5b3ea231743a90d1e2b9c61a9c82ff1bd36";
         internal const string TimingSourceSha256 = "47d59e80837962894ccc8ad841862e2572627be4f91f33b10a207579f6cb5e3b";
         internal const string TimingPrefixSha256 = "d6ba10685df0019b28301b77a69d779a42e21bdf857efea92a80e8825057e34d";
+        internal const string ReactionSourceSha256 = "4896446c26dac3410451290eddec4e9101684d1b7d3a58f305c67aeffdea35fe";
 
         // The host probes only the legacy length first. It may read the extra
         // 19 bytes only after this exact prefix identifies the timing variant.
@@ -31,7 +32,7 @@ namespace YggdraTrainer
             if (prefix == null || prefix.Length != SourceLength)
                 throw new InvalidOperationException("The loaded oasis script has an unsupported prefix length.");
             string hash = Sha256(prefix);
-            if (hash == OriginalSourceSha256 || hash == PatchedSourceSha256) return SourceLength;
+            if (hash == OriginalSourceSha256 || hash == PatchedSourceSha256 || hash == ReactionSourceSha256) return SourceLength;
             if (hash == TimingPrefixSha256) return TimingSourceLength;
             throw new InvalidOperationException("The loaded oasis script does not match a supported Oasis artwork patch.");
         }
@@ -76,8 +77,20 @@ namespace YggdraTrainer
             string hash = Sha256(source);
             bool legacy = source.Length == SourceLength && (hash == OriginalSourceSha256 || hash == PatchedSourceSha256);
             bool timing = source.Length == TimingSourceLength && hash == TimingSourceSha256;
-            if (!legacy && !timing)
+            bool reaction = source.Length == SourceLength && hash == ReactionSourceSha256;
+            if (!legacy && !timing && !reaction)
                 throw new InvalidOperationException("The loaded oasis script does not match the supported original or Oasis artwork patch.");
+
+            if (reaction)
+            {
+                // Corrected cues: leave Mint as its original dialogue command,
+                // then display the existing72/73 overrides at !? and scream.
+                RequireBytes(source, 0xADF5, 0x46, 0x07, 0x00, 0x31, 0xBE, 0x00, 0x00);
+                RequireBytes(source, 0xAE20, 0x2B, 0x06, 0x01, 0x00, 0x48, 0x00);
+                RequireBytes(source, 0xAE2B, 0x01);
+                RequireBytes(source, 0xAE3C, 0x2B, 0x06, 0x01, 0x00, 0x49, 0x00);
+                RequireBytes(source, 0xAE47, 0x01);
+            }
 
             if (timing)
             {

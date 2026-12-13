@@ -1,3 +1,3 @@
-c00a900b22f3d04d2db2e73b76f8a3cc70c49497ba752257773ac39c9d4e08e6  Yggdra-Union-Trainer-v1.2.0.zip
-35f8b1352722b5042719b84b089839fc39b31e514b43deb1645731fd70ebdd96  Yggdra-Union-Trainer-source-v1.2.0.zip
-08d4d6d9e12499b17ea0fc0c7d1abc7188a5d967b256ec106aea791e31edaed7  Yggdra-Union-Master-Trainer.exe
+81626e72ea4174798fcd45954381e01154d8bc670721330b5fbc5a65d5da096a  Yggdra-Union-Master-Trainer.exe
+6aa61397cde644407c6db2def3d2a7553fc1eb88158dbce8cf709a6a42b19fc7  Yggdra-Union-Trainer-source-v1.3.0.zip
+62476f6255aa33d44e11115630547464c780abc4bf4dca93763000deb5335f2f  Yggdra-Union-Trainer-v1.3.0.zip

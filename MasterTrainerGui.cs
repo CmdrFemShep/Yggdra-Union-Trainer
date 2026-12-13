@@ -26,7 +26,7 @@ namespace YggdraTrainer
         string error;
         public MasterTrainerForm(TrainerEngine session)
         {
-            engine=session;Text="Yggdra Union — Master Trainer 1.2";BackColor=Bg;ForeColor=Ink;
+            engine=session;Text="Yggdra Union — Master Trainer 1.3";BackColor=Bg;ForeColor=Ink;
             Font=new Font("Segoe UI",9.5f);ClientSize=new Size(740,650);MinimumSize=new Size(740,690);
             StartPosition=FormStartPosition.CenterScreen;AutoScaleMode=AutoScaleMode.Dpi;
             Build();timer.Tick+=delegate{RefreshState();};Shown+=delegate{RefreshState();timer.Start();};
